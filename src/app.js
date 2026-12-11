@@ -88,7 +88,9 @@ function start(data, results) {
     pause();
     position = Number(slider.value);
     renderStep(position);
-    byId('map-status').textContent = 'Exploración en pausa.';
+    byId('map-status').textContent = position === lastStep
+      ? 'Exploración completa.'
+      : 'Exploración en pausa.';
   });
   byId('reset').addEventListener('click', () => {
     pause();
