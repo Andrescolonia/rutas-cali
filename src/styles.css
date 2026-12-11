@@ -119,9 +119,19 @@ th:not(:first-child), td { width: 24%; }
   .map-frame { height: clamp(320px, 100vw, 435px); }
   .algorithm-mark { display: grid; }
   .map-heading { min-height: 64px; padding: 10px 12px; }
-  .playback { position: sticky; top: 4px; z-index: 2; order: -1; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; padding: 10px; }
-  .timeline { flex-basis: 100%; order: 1; }
-  .speed-label { margin-left: auto; }
+  .playback {
+    position: sticky;
+    top: 4px;
+    z-index: 2;
+    order: -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 10px;
+  }
+  .timeline { grid-column: 1 / -1; grid-row: 2; }
+  .speed-label { grid-column: 2; grid-row: 1; gap: 5px; }
   .map-credit { flex-wrap: wrap; gap: 3px 10px; }
   .results-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
   th, td { padding: 8px 9px; }
@@ -129,5 +139,9 @@ th:not(:first-child), td { width: 24%; }
 @media (max-width: 382px) {
   .map-legend { gap: 4px 10px; font-size: 12px; }
   .algorithm-title p { font-size: 12px; }
+  .playback-actions { gap: 5px; }
+  .play-button { padding-inline: 8px; font-size: 13px; }
+  .reset-button { width: 36px; }
+  .speed-label select { padding-inline: 4px; }
   .algorithm-mark { display: none; }
 }
